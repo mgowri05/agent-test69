@@ -97,15 +97,13 @@ baseAgentConfig:
   scope: "tenant" # global
   shouldSummarize: "true"
 overlayAgentConfig:
-  - name: "agent-report-dp-shadowit"
-    id: "agent-report-dp-shadowit"
+  - id: "agent-report-dp-shadowit"
     title: "Report Generator Agent for Shadow IT data product"
     description: "Agent specialized in generating reports  for Shadow IT data product"
     serviceUrl: http://localhost:8000
     userPrompt: |
       "Generate a report for ShadowIT dataproduct for top 10 applications by usage count."
-  - name: "agent-report-dp-hardwarewarranty"
-    id: "agent-report-dp-hardwarewarranty"
+  - id: "agent-report-dp-hardwarewarranty"
     title: "Report Generator Agent for Hardware Warranty data product"
     description: "Agent specialized in generating reports  for Hardware Warranty data product"
     serviceUrl: http://localhost:8000

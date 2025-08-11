@@ -7,8 +7,9 @@ metadata:
   labels:
     app.kubernetes.io/name: platform-asato-operator
     app.kubernetes.io/managed-by: kustomize
-  name: {{ .name }}
-  namespace: asato
+    agent.asato.ai/scope: {{ $agentConfig.scope }}
+  name: {{ .id }}
+  namespace: asato-system
 spec:
   version: {{ $.Chart.AppVersion }}
   commonLabels:
@@ -118,7 +119,7 @@ spec:
     rules:
       namespaces:
         - dataproduct
-        - asato
+        - asato-system
       methods:
         - GET
         - POST

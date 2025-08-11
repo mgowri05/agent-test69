@@ -4,7 +4,7 @@ env:
   configmap: agent-svc-configmap
 
 secrets:
-  # name of the secret that is in asato namespace, used to set env vars in the agent deployment and cronjob
+  # name of the secret that is in asato-system namespace, used to set env vars in the agent deployment and cronjob
   asatoSecret: asato-secret
 
 labels:
@@ -59,15 +59,13 @@ baseAgentConfig:
 # For local testing when you run local_run, keep single agent config.
 # With more than one agent config, the yaml parser will throw an error.
 overlayAgentConfig:
-  - name: "agent-report-dp-shadowit"
-    id: "agent-report-dp-shadowit"
+  - id: "agent-report-dp-shadowit"
     title: "Report Generator Agent for Shadow IT data product"
     description: "Agent specialized in generating reports  for Shadow IT data product"
     userPrompt: |
       "Generate a report for ShadowIT dataproduct for top 10 applications by usage count."
 
-  - name: "agent-report-dp-hardwarewarranty"
-    id: "agent-report-dp-hardwarewarranty"
+  - id: "agent-report-dp-hardwarewarranty"
     title: "Report Generator Agent for Hardware Warranty data product"
     description: "Agent specialized in generating reports  for Hardware Warranty data product"
     userPrompt: |

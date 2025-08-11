@@ -7,8 +7,9 @@ metadata:
   labels:
     app.kubernetes.io/name: platform-asato-operator
     app.kubernetes.io/managed-by: kustomize
-  name: {{ .name }}
-  namespace: asato
+    agent.asato.ai/scope: {{ $agentConfig.scope }}
+  name: {{ .id }}
+  namespace: asato-system
 spec:
   template:
     spec:
@@ -24,18 +25,11 @@ spec:
           value: INFO
         - name: AGENT_TYPE
           value: {{ $agentConfig.type }}
-        # (disabled) it should be set by envFrom, see below
-        # - key: APP_ROLE_ID
-        #   value: agent-secret
-        # - key: APP_SECRET_ID
-        #   value: agent-secret
       # envFrom for the agent deployment and cronjob
       # all env defined in secret/configmap are set in the container
       envFrom:
         - name: {{ $.Values.secrets.asatoSecret | default "asato-secret" }}
           type: secret # secret or configmap
-      #   - name: env-configmap
-      #     type: configmap #secret or configmap
       agentConfig:
         id: {{ .id }}
         title: {{ .title }}
@@ -131,7 +125,7 @@ spec:
         rules:
           namespaces:
             - dataproduct
-            - asato
+            - asato-system
           methods:
             - GET
             - POST
