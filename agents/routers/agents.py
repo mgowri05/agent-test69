@@ -33,7 +33,6 @@ async def send_agent_response(
 @router.get("/healthz", status_code=status.HTTP_200_OK)
 async def health_check():
     """Health check endpoint to verify the service is running."""
-    logger.info("Health check passed")
     return {"status": "ok"}
 
 
@@ -41,7 +40,6 @@ async def health_check():
 @router.get("/readyz", status_code=status.HTTP_200_OK)
 async def readiness_check():
     """Readiness check endpoint to verify the service is ready to accept requests."""
-    logger.info("Readiness check passed")
     return {"status": "ready"}
 
 
