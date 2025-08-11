@@ -74,7 +74,8 @@ class LoggingHelper:
             logger.debug(msg, extra=extra)
             return process_time_ms
 
-        logger.info(msg, extra=extra)
+        else:
+            logger.info(msg, extra=extra)
         return process_time_ms
 
     @staticmethod
