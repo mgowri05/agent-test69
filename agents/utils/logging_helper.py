@@ -33,8 +33,6 @@ class LoggingHelper:
         # If request path is either readyz or healthz change to debug level
         if request.url.path in ["/api/v1/readyz", "/api/v1/healthz"]:
             logger.debug(msg, extra=extra)
-            return start_time
-
         else:
             logger.info(msg, extra=extra)
         return start_time
@@ -72,8 +70,6 @@ class LoggingHelper:
         # If request path is either readyz or healthz change to debug level
         if request.url.path in ["/api/v1/readyz", "/api/v1/healthz"]:
             logger.debug(msg, extra=extra)
-            return process_time_ms
-
         else:
             logger.info(msg, extra=extra)
         return process_time_ms
