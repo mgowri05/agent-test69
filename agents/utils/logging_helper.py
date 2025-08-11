@@ -35,7 +35,8 @@ class LoggingHelper:
             logger.debug(msg, extra=extra)
             return start_time
 
-        logger.info(msg, extra=extra)
+        else:
+            logger.info(msg, extra=extra)
         return start_time
 
     @staticmethod
