@@ -29,9 +29,12 @@ class LoggingHelper:
             **get_request_context_for_logging(),
         }
 
-        logger.info(
-            f"Request started: {request.method} {request.url.path}", extra=extra
-        )
+        msg = f"Request started: {request.method} {request.url.path}"
+        # If request path is either readyz or healthz change to debug level
+        if request.url.path in ["/api/v1/readyz", "/api/v1/healthz"]:
+            logger.debug(msg, extra=extra)
+        else:
+            logger.info(msg, extra=extra)
         return start_time
 
     @staticmethod
@@ -60,11 +63,15 @@ class LoggingHelper:
             **get_request_context_for_logging(),
         }
 
-        logger.info(
+        msg = (
             f"Request completed: {request.method} {request.url.path} - {response.status_code}",
-            extra=extra,
         )
 
+        # If request path is either readyz or healthz change to debug level
+        if request.url.path in ["/api/v1/readyz", "/api/v1/healthz"]:
+            logger.debug(msg, extra=extra)
+        else:
+            logger.info(msg, extra=extra)
         return process_time_ms
 
     @staticmethod
