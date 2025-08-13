@@ -1,7 +1,7 @@
 from typing import Literal, Optional, List
 from pydantic import BaseModel, Field
 
-VALID_ID_PATTERN = r"^agent-[a-z0-9-]{4,57}$"
+VALID_ID_PATTERN = r"^agent-[a-z0-9-]{3,56}[a-z0-9]$"
 
 
 class AgentPrompt(BaseModel):
